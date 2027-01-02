@@ -449,6 +449,7 @@
     loadDay(date).then(function (day) {
       var newer = M[idx - 1], older = M[idx + 1], n = day.notes.length, done = revCount(m);
       var h = phead("history", "news", esc(fmt(date, { weekday: "long" })) + " · " + n + " topics" + (day.stories_read ? " from " + day.stories_read + " stories" : ""), esc(fmt(date, { day: "numeric", month: "long" })),
+        (day.archive ? '<span class="litechip" title="The newspaper feed no longer had this date, so these notes come from that day&#39;s Press Information Bureau releases and Wikipedia&#39;s current events page (CC BY-SA).">From government releases and world events</span> ' : "") +
         (m.lite ? '<span class="litechip" title="Written by a faster model while the free daily limit was used up. It is rewritten in full automatically when possible.">Short version</span>' : "") +
         '<div class="progress"><div class="bar"><i id="pg-b" style="width:' + pct(done, n) + '%"></i></div><span id="pg-t">' + done + " of " + n + ' revised</span></div>' +
         '<div class="pager"><a class="btn" aria-disabled="' + !older + '" href="' + (older ? "#/d/" + older.date : "#") + '">← Older</a><a class="btn" aria-disabled="' + !newer + '" href="' + (newer ? "#/d/" + newer.date : "#") + '">Newer →</a></div>');
